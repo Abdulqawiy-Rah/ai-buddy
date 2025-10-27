@@ -1,6 +1,12 @@
-import Image from "next/image";
+"use client";
+
+import { useRouter } from "next/navigation";
 
 export default function Home() {
+  const router = useRouter();
+  const handleSignupPage = () => {
+    router.push("/signup");
+  };
   return (
     <div className="container mx-auto py-4">
       <nav className="flex justify-between items-center">
@@ -18,7 +24,10 @@ export default function Home() {
           </h1>
         </div>
 
-        <button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#4285F4]/20 text-[#4285F4] text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#4285F4]/30 transition-colors">
+        <button
+          onClick={handleSignupPage}
+          className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#4285F4]/20 text-[#4285F4] text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#4285F4]/30 transition-colors"
+        >
           <span className="truncate">Sign In</span>
         </button>
       </nav>
@@ -34,7 +43,10 @@ export default function Home() {
           personal AI tutor is here to help you understand your material.
         </p>
         <div className="flex px-4 py-3 justify-center">
-          <button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-[#4285F4] text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-[#4285F4]/90 transition-all duration-300 transform hover:scale-105">
+          <button
+            onClick={handleSignupPage}
+            className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-[#4285F4] text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-[#4285F4]/90 transition-all duration-300 transform hover:scale-105"
+          >
             <span className="truncate">Get Started</span>
           </button>
         </div>
